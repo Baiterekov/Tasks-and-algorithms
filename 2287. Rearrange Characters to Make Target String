@@ -1,0 +1,22 @@
+class Solution:
+    def rearrangeCharacters(s, target):
+        count = 0
+        list_s = list(s)
+        while_ch = True
+        while while_ch == True:
+            text = ""
+            for j in target:
+                for i in range(0, len(list_s)):
+                    if j == list_s[i]:
+                        text = text + j
+                        list_s[i] = ""
+                        break
+            if text == target:
+                count += 1
+            else:
+                while_ch = False 
+        return count
+
+s = "abcba"
+target = "abc"
+print(Solution.rearrangeCharacters(s, target))
