@@ -1,0 +1,14 @@
+class Solution:
+    def findMissingElements(nums):
+        start_digits = min(nums)
+        end_digits = max(nums)
+        result = []
+        for i in range(start_digits, end_digits):
+            if i not in nums:
+                result.append(i)
+        return result
+
+
+nums = [5,1]
+print(Solution.findMissingElements(nums))
+        
