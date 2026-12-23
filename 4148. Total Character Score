@@ -1,0 +1,18 @@
+class Solution:
+    def calculateScore(word, chars, limits):
+        result = 0
+        for i in range(0, len(chars)):
+            count = 0
+            for j in range(0, len(word)):
+                if chars[i] == word[j]:
+                    count += 1
+            if limits[i]<count:
+                count = limits[i]        
+            result = result+count
+        return result
+
+
+word = "aabbc"
+chars = "abc"
+limits = [2,1,3]
+print(Solution.calculateScore(word, chars, limits))
